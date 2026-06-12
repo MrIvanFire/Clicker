@@ -1,0 +1,65 @@
+﻿<Window x:Class="Clicker.ShopWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Clicker"
+        mc:Ignorable="d"
+        Title="ShopWindow" Height="450" Width="800">
+    <Grid Background="#ccccff">
+        <StackPanel Orientation="Vertical" Margin="20 20 20 20">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+
+                    <TextBlock Text="Количество Монет: " FontSize="18"></TextBlock>
+                    <TextBlock Text="{Binding Path=Coins, StringFormat={}{0}}" FontSize="18"></TextBlock>
+                </StackPanel>
+
+                <Button x:Name="BackBtn" Height="30" Width="130" Background="LightGray" HorizontalAlignment="Right" 
+                        Content="Назад" FontSize="20" Click="BackBtn_Click"/>
+            </Grid>
+            <Grid Margin="40 40 40 40">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                </Grid.RowDefinitions>
+
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="0" Margin="20 20 20 20">
+
+                    <TextBlock Text="Количество Улучшений Клика: " FontSize="16"></TextBlock>
+                    <TextBlock Text="{Binding Path=CountUpgradesForClick , StringFormat={}{0}}" FontSize="16"></TextBlock>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="0" Margin="20 20 20 20">
+
+                    <TextBlock Text="Количество Автоматических Нажатий: " FontSize="16" ></TextBlock>
+                    <TextBlock Text="{Binding Path=CountUpgradesForAutoFarm, StringFormat={}{0}}" FontSize="16"></TextBlock>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1" Margin="20 20 20 20">
+
+                    <TextBlock Text="Цена Улучшения: " FontSize="16" ></TextBlock>
+                    <TextBlock Text="{Binding Path=ClickUpgradePrice, StringFormat={}{0}}" FontSize="16"></TextBlock>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="1" Margin="20 20 20 20">
+
+                    <TextBlock Text="Цена Улучшения: " FontSize="16" ></TextBlock>
+                    <TextBlock Text="{Binding Path=AutoClickUpgradePrice, StringFormat={}{0}}" FontSize="16"></TextBlock>
+                </StackPanel>
+                
+                <Button x:Name="upgradeClickBtn" Height="60" Width="250" Content="Купить улучшение клика" FontSize="15"
+                        Grid.Row="2" Grid.Column="0" Click="upgradeClickBtn_Click" Margin="20 20 20 20"></Button>
+                <Button x:Name="autoClickUpgradeBtn" Height="60" Width="250" Content="Купить автоматическое нажатие" 
+                        FontSize="15" Grid.Row="2" Grid.Column="1" Click="autoClickUpgradeBtn_Click" Margin="20 20 20 20"></Button>
+            </Grid> 
+        
+        </StackPanel>
+    </Grid>
+</Window>
